@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Axşam Birlikdə?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0a1a;
+    --card: #16112b;
+    --card2: #1e1736;
+    --accent: #c084fc;
+    --accent2: #f472b6;
+    --accent3: #fb923c;
+    --gold: #fbbf24;
+    --text: #f1e9ff;
+    --muted: #9d8ec0;
+    --border: rgba(192,132,252,0.2);
+    --yes: #7c3aed;
+    --yes-h: #6d28d9;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,58,237,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(244,114,182,0.14) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 30% at 60% 30%, rgba(251,146,60,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: var(--o1, 0.1); transform: scale(1); }
+    to   { opacity: var(--o2, 0.6); transform: scale(1.3); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem 2.5rem 2.5rem;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--yes), var(--accent), var(--accent2), var(--accent3));
+  }
+
+  .film-strip {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .film-hole {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    background: rgba(192,132,252,0.3);
+    border: 1px solid rgba(192,132,252,0.4);
+  }
+
+  .step { display: none; }
+  .step.active { display: block; animation: fadeUp 0.4s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .sub {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .sub strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+    min-height: 56px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--yes), #a855f7);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 36px;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+  }
+  .btn-yes:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 8px 28px rgba(124,58,237,0.55);
+  }
+  .btn-yes:active { transform: scale(0.97); }
+
+  .btn-no {
+    background: var(--card2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 36px;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: default;
+    position: absolute;
+    right: 0;
+    transition: left 0.12s ease, top 0.12s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hint-txt {
+    font-size: 12px;
+    color: rgba(157,142,192,0.6);
+    text-align: center;
+    min-height: 18px;
+    transition: color 0.3s;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.75rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="time"] {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 1rem;
+  }
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus {
+    border-color: var(--accent);
+    background: rgba(192,132,252,0.06);
+  }
+  input[type="text"]::placeholder { color: var(--muted); opacity: 0.6; }
+  input::-webkit-calendar-picker-indicator { filter: invert(0.6) sepia(1) hue-rotate(240deg); cursor: pointer; }
+
+  .row2 { display: flex; gap: 12px; }
+  .row2 input { margin-bottom: 0; }
+
+  .details-grid {
+    display: grid;
+    gap: 10px;
+    margin: 1.25rem 0;
+  }
+  .detail-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .d-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .d-icon.purple { background: rgba(124,58,237,0.2); color: var(--accent); }
+  .d-icon.pink   { background: rgba(244,114,182,0.2); color: var(--accent2); }
+  .d-icon.orange { background: rgba(251,146,60,0.2); color: var(--accent3); }
+  .d-icon.gold   { background: rgba(251,191,36,0.18); color: var(--gold); }
+
+  .d-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .d-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .btn-confirm {
+    width: 100%;
+    background: linear-gradient(135deg, var(--yes), #a855f7);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    transition: opacity 0.15s, transform 0.1s;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+  }
+  .btn-confirm:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-confirm:active { transform: scale(0.98); }
+  .btn-confirm:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .confirmed-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .confirmed-sub {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .ticket {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  .ticket-top {
+    background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(244,114,182,0.15));
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px dashed var(--border);
+    text-align: center;
+  }
+  .ticket-movie {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .ticket-genre {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .ticket-body {
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .t-field { }
+  .t-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .t-value { font-size: 14px; font-weight: 500; color: var(--text); }
+  .ticket-footer {
+    border-top: 1px dashed var(--border);
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ticket-footer strong { color: var(--accent); }
+
+  .final-icon {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 0.75rem;
+    animation: heartbeat 1.5s ease infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+  }
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .final-sub {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="film-strip">
+      <div class="film-hole"></div>
+      <div class="film-hole"></div>
+      <div class="film-hole"></div>
+      <div class="film-hole"></div>
+      <div class="film-hole"></div>
+    </div>
+
+    <!-- STEP 1: Dəvət -->
+    <div class="step active" id="step1">
+      <h1>Bir axşam <em>birlikdə?</em></h1>
+
+
+      <div class="btn-row" id="btnRow">
+        <button class="btn-yes" onclick="goStep2()">Yes ✓</button>
+        <button class="btn-no" id="btnNo" onmouseenter="runAway(event)">No</button>
+      </div>
+      <p class="hint-txt" id="hintTxt">No üzərinə mouse gətir — görək nə olur...</p>
+    </div>
+
+    <!-- STEP 2: Film adı + tarix -->
+    <div class="step" id="step2">
+      <p class="confirmed-head">Bilirdim ki razı olacaqsan.</p>
+      <p class="confirmed-sub">İndi bircə şey lazımdır — tarix, vaxt və film adı.</p>
+
+      <p class="label">Film adı</p>
+      <input type="text" id="movieInput" placeholder="Məsələn: Inception, Parasite..." maxlength="60" />
+
+      <p class="label">Tarix və vaxt</p>
+      <div class="row2">
+        <input type="date" id="dateInput" />
+        <input type="time" id="timeInput" value="20:00" style="max-width:130px;" />
+      </div>
+
+
+      <button class="btn-confirm" id="confirmBtn" onclick="goStep3()">Tarixi təsdiqlə →</button>
+    </div>
+
+    <!-- STEP 3: Final bilet -->
+    <div class="step" id="step3">
+      <div class="final-icon">🎟️</div>
+      <p class="final-title">Rəsmi oldu.</p>
+      <p class="final-sub">Gözləyirəm səni. Gecikmərsən?</p>
+      <p style="text-align:center; font-size:15px; color:var(--accent2); font-family:'Playfair Display',serif; font-style:italic; line-height:1.7; margin-bottom:1.25rem;">🌸 Çoxdandır danışmırdıq —<br>amma bu axşam sanki vaxt heç keçməyib kimi olacaq. 🌸</p>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <p class="ticket-movie" id="t-movie">—</p>
+          <p class="ticket-genre">Online date · Discord · Teleparty</p>
+        </div>
+        <div class="ticket-body">
+          <div class="t-field">
+            <p class="t-label">Tarix</p>
+            <p class="t-value" id="t-date">—</p>
+          </div>
+          <div class="t-field">
+            <p class="t-label">Vaxt</p>
+            <p class="t-value" id="t-time">—</p>
+          </div>
+          <div class="t-field">
+            <p class="t-label">Mekan</p>
+            <p class="t-value">Discord</p>
+          </div>
+          <div class="t-field">
+            <p class="t-label">Bilet</p>
+            <p class="t-value" style="color:var(--accent);">Pulsuz ✓</p>
+          </div>
+        </div>
+        <div class="ticket-footer">
+          Başlanğıca <strong>30 dəq</strong> əvvəl kofe hazırla.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var bg = document.getElementById('starsBg');
+  for (var i = 0; i < 80; i++) {
+    var s = document.createElement('div');
+    s.className = 'star-dot';
+    var size = Math.random() * 2 + 1;
+    s.style.cssText = [
+      'width:' + size + 'px',
+      'height:' + size + 'px',
+      'left:' + (Math.random() * 100) + '%',
+      'top:' + (Math.random() * 100) + '%',
+      '--d:' + (2 + Math.random() * 4) + 's',
+      '--o1:' + (0.05 + Math.random() * 0.15),
+      '--o2:' + (0.3 + Math.random() * 0.5)
+    ].join(';');
+    bg.appendChild(s);
+  }
+})();
+
+var noBtn = document.getElementById('btnNo');
+var hintTxt = document.getElementById('hintTxt');
+var noMoves = 0;
+var btnRow = document.getElementById('btnRow');
+
+function runAway(e) {
+  noMoves++;
+  var rowRect = btnRow.getBoundingClientRect();
+  var btnRect = noBtn.getBoundingClientRect();
+  var maxLeft = rowRect.width - btnRect.width - 10;
+  var newLeft = Math.random() * maxLeft;
+  var newTop = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 40);
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = newLeft + 'px';
+  noBtn.style.top = newTop + 'px';
+  var msgs = ['Hara qaçırsan? :)', 'Dur dur...', 'Gəl razılaş artıq!', 'Yoruldum qaçmaqdan...', 'Yaxşı bilirsən cavabını!'];
+  hintTxt.textContent = msgs[Math.min(noMoves - 1, msgs.length - 1)];
+  hintTxt.style.color = 'rgba(192,132,252,0.8)';
+}
+
+function goStep2() {
+  switchStep('step1', 'step2');
+  var today = new Date();
+  document.getElementById('dateInput').value = today.toISOString().split('T')[0];
+}
+
+function goStep3() {
+  var movie = document.getElementById('movieInput').value.trim();
+  var date  = document.getElementById('dateInput').value;
+  var time  = document.getElementById('timeInput').value;
+  if (!movie) {
+    document.getElementById('movieInput').focus();
+    document.getElementById('movieInput').style.borderColor = '#f472b6';
+    return;
+  }
+  var dStr = date ? new Date(date + 'T12:00:00').toLocaleDateString('az-AZ', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+  document.getElementById('t-movie').textContent = movie;
+  document.getElementById('t-date').textContent = dStr;
+  document.getElementById('t-time').textContent = time || '20:00';
+  switchStep('step2', 'step3');
+}
+
+function switchStep(from, to) {
+  document.getElementById(from).classList.remove('active');
+  document.getElementById(to).classList.add('active');
+}
+</script>
+</body>
+</html>
